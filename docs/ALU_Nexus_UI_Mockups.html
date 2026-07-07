@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ALU Nexus — UI mockups</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --surface-2:#ffffff; --surface-1:#F4F3F0; --page:#EDEBE6;
+    --border:#E3E1DA; --border-strong:#C9C7BF;
+    --text-primary:#1F1F1D; --text-secondary:#6B6A65; --text-muted:#9B9A94;
+    --text-accent:#185FA5; --bg-accent:#E6F1FB; --fill-accent:#378ADD; --on-accent:#ffffff; --border-accent:#378ADD;
+    --bg-success:#EAF3DE; --text-success:#27500A; --fill-success:#639922; --on-success:#ffffff;
+    --bg-warning:#FAEEDA; --text-warning:#854F0B;
+    --bg-danger:#FCEBEB; --text-danger:#A32D2D; --fill-danger:#E24B4A; --on-danger:#ffffff;
+    --grad: linear-gradient(135deg,#7F77DD,#D4537E);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--page);font-family:'Inter',sans-serif;color:var(--text-primary);padding:48px 24px 80px;}
+  .page-head{max-width:1040px;margin:0 auto 8px;}
+  .page-head h1{font-size:24px;font-weight:600;margin:0;}
+  .page-head p{font-size:14px;color:var(--text-secondary);margin:6px 0 0;}
+  .flow{max-width:1040px;margin:0 auto;}
+  .flow h2{font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-secondary);margin:48px 0 20px;padding-top:28px;border-top:1px solid var(--border);}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;}
+  .frame-label{font-size:12px;color:var(--text-secondary);text-align:center;margin:0 0 10px;font-weight:500;}
+  .device{width:260px;margin:0 auto;background:#111;border-radius:34px;padding:10px;box-shadow:0 16px 40px rgba(0,0,0,0.18);}
+  .notch{width:70px;height:16px;background:#111;border-radius:0 0 10px 10px;margin:0 auto 6px;}
+  .screen{background:var(--surface-2);border-radius:24px;height:470px;display:flex;flex-direction:column;overflow:hidden;}
+  .pad{padding:16px;}
+  .row{display:flex;align-items:center;}
+  .between{justify-content:space-between;}
+  .gap6{gap:6px;} .gap8{gap:8px;} .gap10{gap:10px;}
+  .h-title{font-size:14px;font-weight:600;margin:0;}
+  .sub{font-size:11px;color:var(--text-secondary);margin:2px 0 0;}
+  .avatar{width:26px;height:26px;border-radius:50%;background:var(--grad);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:600;}
+  .search{flex:1;display:flex;align-items:center;gap:8px;height:34px;border:1px solid var(--border);border-radius:10px;padding:0 10px;background:var(--surface-1);color:var(--text-muted);font-size:12px;}
+  .iconbtn{width:34px;height:34px;border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);flex-shrink:0;}
+  .section-label{font-size:12px;font-weight:600;margin:0 0 8px;}
+  .link{font-size:11px;color:var(--text-accent);}
+  .hero{background:var(--grad);border-radius:14px;padding:12px;color:#fff;margin-bottom:14px;}
+  .hero-icon{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;}
+  .chip{font-size:10px;padding:3px 9px;border-radius:9px;background:rgba(255,255,255,0.25);}
+  .chip-outline{font-size:10px;padding:3px 9px;border-radius:9px;border:1px solid var(--border);color:var(--text-secondary);}
+  .chip-solid{font-size:10px;padding:4px 10px;border-radius:9px;background:var(--grad);color:#fff;}
+  .cat-grid{display:flex;justify-content:space-between;margin-bottom:14px;}
+  .cat{text-align:center;width:44px;}
+  .cat-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin:0 auto 5px;font-size:15px;}
+  .cat-name{font-size:9px;color:var(--text-secondary);margin:0;}
+  .list-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);}
+  .list-row:last-child{border-bottom:none;}
+  .icon-sq{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .badge{font-size:9px;padding:3px 9px;border-radius:9px;white-space:nowrap;}
+  .navbar{display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid var(--border);margin-top:auto;}
+  .navitem{text-align:center;}
+  .navitem i{font-size:16px;}
+  .navitem span{display:block;font-size:8px;margin-top:3px;}
+  .stat{flex:1;background:var(--surface-1);border-radius:12px;padding:10px;text-align:center;}
+  .stat b{font-size:15px;font-weight:600;display:block;}
+  .stat span{font-size:9px;color:var(--text-secondary);}
+  .menu-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px;}
+  .field-label{font-size:10px;color:var(--text-muted);margin:0 0 4px;}
+  .field{height:32px;border:1px solid var(--border);border-radius:9px;background:var(--surface-1);margin-bottom:12px;}
+  .cta{height:38px;border-radius:11px;background:var(--grad);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;}
+  .bubble{border-radius:14px;padding:9px 11px;max-width:75%;font-size:11px;}
+  .bubble-in{background:var(--surface-1);}
+  .bubble-out{background:var(--grad);color:#fff;align-self:flex-end;}
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <h1>ALU Nexus — reference UI mockups</h1>
+  <p>Visual reference only, matching the assignment's sample UI style. Not the production design — build the real screens yourself.</p>
+</div>
+
+<div class="flow">
+<h2>Student flow</h2>
+<div class="gallery">
+
+<div>
+<p class="frame-label">Home</p>
+<div class="device"><div class="notch"></div><div class="screen">
+  <div class="pad" style="padding-bottom:8px;">
+    <div class="row between">
+      <div><p class="h-title">Hello, Amina</p><p class="sub">Find meaningful ways to contribute</p></div>
+      <div class="row gap8"><i class="fa-regular fa-bell" style="color:var(--text-secondary);"></i><div class="avatar">AH</div></div>
+    </div>
+  </div>
+  <div class="pad" style="padding-top:0;padding-bottom:10px;">
+    <div class="row gap8">
+      <div class="search"><i class="fa-solid fa-magnifying-glass"></i>Search opportunities</div>
+      <div class="iconbtn"><i class="fa-solid fa-sliders"></i></div>
+    </div>
+  </div>
+  <div class="pad" style="padding-top:0;padding-bottom:0;">
+    <div class="row between" style="margin-bottom:8px;"><p class="section-label">Recommended</p><span class="link">See all</span></div>
+    <div class="hero">
+      <div class="row between"><div class="hero-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div><i class="fa-regular fa-bookmark"></i></div>
+      <p style="font-size:12px;font-weight:600;margin:10px 0 2px;">UX research volunteer</p>
+      <p style="font-size:10px;opacity:0.85;margin:0 0 8px;">EduBridge</p>
+      <div class="row gap6" style="margin-bottom:8px;"><span class="chip">UX design</span><span class="chip">Remote</span></div>
+      <p style="font-size:9px;opacity:0.85;margin:0;">4–6 hrs/week · Posted 2d ago</p>
+    </div>
+  </div>
+  <div class="pad" style="padding-top:0;padding-bottom:0;">
+    <p class="section-label">Browse by category</p>
+    <div class="cat-grid">
+      <div class="cat"><div class="cat-icon" style="background:#FBEAF0;color:#993556;"><i class="fa-solid fa-palette"></i></div><p class="cat-name">Design</p></div>
+      <div class="cat"><div class="cat-icon" style="background:#EEEDFE;color:#534AB7;"><i class="fa-solid fa-code"></i></div><p class="cat-name">Eng</p></div>
+      <div class="cat"><div class="cat-icon" style="background:#EAF3DE;color:#3B6D11;"><i class="fa-solid fa-bullhorn"></i></div><p class="cat-name">Marketing</p></div>
+      <div class="cat"><div class="cat-icon" style="background:#FAEEDA;color:#854F0B;"><i class="fa-solid fa-chart-column"></i></div><p class="cat-name">Data</p></div>
+      <div class="cat"><div class="cat-icon" style="background:#F1EFE8;color:#5F5E5A;"><i class="fa-solid fa-ellipsis"></i></div><p class="cat-name">Other</p></div>
+    </div>
+  </div>
+  <div class="pad" style="padding-top:0;flex:1;overflow:hidden;">
+    <p class="section-label">Recent opportunities</p>
+    <div class="list-row">
+      <div class="icon-sq" style="background:#EAF3DE;color:#3B6D11;"><i class="fa-solid fa-bullhorn"></i></div>
+      <div style="flex:1;"><p style="font-size:11px;font-weight:600;margin:0;">Social media assistant</p><p style="font-size:9px;color:var(--text-secondary);margin:0;">GreenLoop · Part-time</p></div>
+      <i class="fa-regular fa-bookmark" style="color:var(--text-muted);"></i>
+    </div>
+  </div>
+  <div class="navbar">
+    <div class="navitem"><i class="fa-solid fa-house" style="color:var(--text-accent);"></i><span style="color:var(--text-accent);">Home</span></div>
+    <div class="navitem"><i class="fa-solid fa-magnifying-glass" style="color:var(--text-muted);"></i><span style="color:var(--text-muted);">Explore</span></div>
+    <div class="navitem"><i class="fa-solid fa-list-check" style="color:var(--text-muted);"></i><span style="color:var(--text-muted);">Applications</span></div>
+    <div class="navitem"><i class="fa-solid fa-user" style="color:var(--text-muted);"></i><span style="color:var(--text-muted);">Profile</span></div>
+  </div>
+</div></div>
+</div>
+
+<div>
+<p class="frame-label">Opportunity details</p>
+<div class="device"><div class="notch"></div><div class="screen">
+  <div class="pad" style="padding-bottom:6px;">
+    <div class="row between"><i class="fa-solid fa-arrow-left" style="color:var(--text-secondary);"></i><p class="h-title">Opportunity details</p><i class="fa-solid fa-share-nodes" style="color:var(--text-secondary);"></i></div>
+  </div>
+  <div class="pad" style="padding-top:6px;flex:1;overflow:hidden;">
+    <div class="row gap10" style="margin-bottom:12px;">
+      <div class="icon-sq" style="width:38px;height:38px;border-radius:10px;background:var(--grad);color:#fff;"><i class="fa-solid fa-code"></i></div>
+      <div><p style="font-size:13px;font-weight:600;margin:0;">Flutter developer</p><p class="sub" style="margin:0;">Learnify</p></div>
+    </div>
+    <div class="row gap6" style="margin-bottom:12px;"><span class="chip-outline">Flutter</span><span class="chip-outline">Dart</span><span class="chip-outline">Firebase</span></div>
+    <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px;">
+      <div class="row gap8"><i class="fa-regular fa-clock" style="color:var(--text-muted);width:14px;"></i><span style="font-size:11px;color:var(--text-secondary);">Part-time (8–10 hrs/week)</span></div>
+      <div class="row gap8"><i class="fa-solid fa-location-dot" style="color:var(--text-muted);width:14px;"></i><span style="font-size:11px;color:var(--text-secondary);">On campus</span></div>
+      <div class="row gap8"><i class="fa-regular fa-calendar" style="color:var(--text-muted);width:14px;"></i><span style="font-size:11px;color:var(--text-secondary);">Posted 3 days ago</span></div>
+    </div>
+    <p class="section-label">About</p>
+    <p style="font-size:11px;color:var(--text-secondary);line-height:1.6;margin:0 0 14px;">Help us build the mobile app for our learning platform. You'll work on real features and UI.</p>
+    <p class="section-label">Skills required</p>
+    <div class="row gap6"><span class="chip-outline">Flutter</span><span class="chip-outline">Problem solving</span></div>
+  </div>
+  <div class="pad" style="padding-top:0;"><div class="cta">Apply now</div></div>
+</div></div>
+</div>
+
+<div>
+<p class="frame-label">My applications</p>
+<div class="device"><div class="notch"></div><div class="screen">
+  <div class="pad" style="padding-bottom:6px;"><p class="h-title">My applications</p></div>
+  <div class="pad" style="padding-top:0;padding-bottom:10px;">
+    <div class="row gap6"><span class="chip-solid">Applied</span><span class="chip-outline">Interview</span><span class="chip-outline">Accepted</span><span class="chip-outline">All</span></div>
+  </div>
+  <div class="pad" style="padding-top:0;flex:1;overflow:hidden;">
+    <div class="list-row">
+      <div class="icon-sq" style="background:var(--grad);color:#fff;"><i class="fa-solid fa-code"></i></div>
+      <div style="flex:1;"><p style="font-size:11px;font-weight:600;margin:0;">Flutter developer</p><p style="font-size:9px;color:var(--text-secondary);margin:0;">Learnify · Applied 3 days ago</p></div>
+      <span class="badge" style="background:var(--bg-warning);color:var(--text-warning);">Under review</span>
+    </div>
+    <div class="list-row">
+      <div class="icon-sq" style="background:#FBEAF0;color:#993556;"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <div style="flex:1;"><p style="font-size:11px;font-weight:600;margin:0;">UX research volunteer</p><p style="font-size:9px;color:var(--text-secondary);margin:0;">EduBridge · Applied 1 week ago</p></div>
+      <span class="badge" style="background:var(--bg-success);color:var(--text-success);">Shortlisted</span>
+    </div>
+    <div class="list-row">
+      <div class="icon-sq" style="background:#EAF3DE;color:#3B6D11;"><i class="fa-solid fa-bullhorn"></i></div>
+      <div style="flex:1;"><p style="font-size:11px;font-weight:600;margin:0;">Social media assistant</p><p style="font-size:9px;color:var(--text-secondary);margin:0;">GreenLoop · Applied 2 weeks ago</p></div>
+      <span class="badge" style="background:var(--surface-1);color:var(--text-secondary);">Closed</span>
+    </div>
+  </div>
+  <div class="navbar">
+    <div class="navitem"><i class="fa-solid fa-house" style="color:var(--text-muted);"></i><span style="color:var(--text-muted);">Home</span></div>
+    <div class="navitem"><i class="fa-solid fa-magnifying-glass" style="color:var(--text-muted);"></i><span style="color:var(--text-muted);">Explore</span></div>
+    <div class="navitem"><i class="fa-solid fa-list-check" style="color:var(--text-accent);"></i><span style="color:var(--text-accent);">Applications</span></div>
+    <div class="navitem"><i class="fa-solid fa-user" style="color:var(--text-muted);"></i><span style="color:var(--text-muted);">Profile</span></div>
+  </div>
+</div></div>
+</div>
+
+<div>
+<p class="frame-label">Profile</p>
+<div class="device"><div class="notch"></div><div class="screen">
+  <div class="pad" style="padding-bottom:6px;"><div class="row between"><p class="h-title">Profile</p><i class="fa-solid fa-gear" style="color:var(--text-secondary);"></i></div></div>
+  <div class="pad" style="padding-top:2px;padding-bottom:10px;text-align:center;">
+    <div class="avatar" style="width:52px;height:52px;font-size:14px;margin:0 auto 6px;">AH</div>
+    <p style="font-size:13px;font-weight:600;margin:0;">Amina Hassan</p>
+    <p class="sub" style="margin:0;">Kigali, Rwanda</p>
+  </div>
+  <div class="pad" style="padding-top:0;padding-bottom:10px;">
+    <div class="row gap8"><div class="stat"><b>12</b><span>Applications</span></div><div class="stat"><b>6</b><span>Shortlisted</span></div><div class="stat"><b>3</b><span>Accepted</span></div></div>
+  </div>
+  <div class="pad" style="padding-top:0;flex:1;">
+    <div class="menu-row"><i class="fa-regular fa-user" style="color:var(--text-secondary);width:14px;"></i><span style="flex:1;">My profile</span><i class="fa-solid fa-chevron-right" style="color:var(--text-muted);font-size:11px;"></i></div>
+    <div class="menu-row"><i class="fa-regular fa-star" style="color:var(--text-secondary);width:14px;"></i><span style="flex:1;">Skills and interests</span><i class="fa-solid fa-chevron-right" style="color:var(--text-muted);font-size:11px;"></i></div>
+    <div class="menu-row"><i class="fa-regular fa-bookmark" style="color:var(--text-secondary);width:14px;"></i><span style="flex:1;">Saved opportunities</span><i class="fa-solid fa-chevron-right" style="color:var(--text-muted);font-size:11px;"></i></div>
+    <div class="menu-row"><i class="fa-regular fa-bell" style="color:var(--text-secondary);width:14px;"></i><span style="flex:1;">Notifications</span><i class="fa-solid fa-chevron-right" style="color:var(--text-muted);font-size:11px;"></i></div>
+    <div class="menu-row" style="border-bottom:none;"><i class="fa-solid fa-right-from-bracket" style="color:var(--text-danger);width:14px;"></i><span style="color:var(--text-danger);">Log out</span></div>
+  </div>
+</div></div>
+</div>
+
+</div>
+
+<h2>Startup flow</h2>
+<div class="gallery">
+
+<div>
+<p class="frame-label">Dashboard</p>
+<div class="device"><div class="notch"></div><div class="screen">
+  <div class="pad" style="padding-bottom:6px;">
+    <div class="row between">
+      <div><p class="h-title">Kanzu studios</p><div class="row gap6" style="margin-top:2px;"><i class="fa-solid fa-circle-check" style="color:#3B6D11;font-size:11px;"></i><span style="font-size:9px;color:#3B6D11;">Verified startup</span></div></div>
+      <div class="avatar"></div>
+    </div>
+  </div>
+  <div class="pad" style="padding-top:0;padding-bottom:10px;">
+    <div class="row gap8"><div class="stat"><b>3</b><span>Active posts</span></div><div class="stat"><b>27</b><span>Applicants</span></div><div class="stat"><b>142</b><span>Views</span></div></div>
+  </div>
+  <div class="pad" style="padding-top:0;padding-bottom:10px;">
+    <div class="hero" style="display:flex;align-items:center;gap:10px;">
+      <i class="fa-solid fa-plus"></i>
+      <div><p style="font-size:11px;font-weight:600;margin:0;">Post a new opportunity</p><p style="font-size:9px;opacity:0.85;margin:0;">Reach ALU students today</p></div>
+    </div>
+  </div>
+  <div class="pad" style="padding-top:0;flex:1;">
+    <p class="section-label">Your postings</p>
+    <div class="list-row">
+      <div style="flex:1;"><p style="font-size:11px;font-weight:600;margin:0;">Social media assistant</p><p style="font-size:9px;color:var(--text-secondary);margin:0;">Open · 12 applicants</p></div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);font-size:11px;"></i>
+    </div>
+    <div class="list-row">
+      <div style="flex:1;"><p style="font-size:11px;font-weight:600;margin:0;">Backend dev intern</p><p style="font-size:9px;color:var(--text-secondary);margin:0;">Draft</p></div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);font-size:11px;"></i>
+    </div>
+  </div>
+  <div class="navbar">
+    <div class="navitem"><i class="fa-solid fa-house" style="color:var(--text-accent);"></i><span style="color:var(--text-accent);">Dashboard</span></div>
+    <div class="navitem"><i class="fa-solid fa-briefcase" style="color:var(--text-muted);"></i><span style="color:var(--text-muted);">Postings</span></div>
+    <div class="navitem"><i class="fa-regular fa-comment" style="color:var(--text-muted);"></i><span style="color:var(--text-muted);">Messages</span></div>
+    <div class="navitem"><i class="fa-solid fa-building" style="color:var(--text-muted);"></i><span style="color:var(--text-muted);">Profile</span></div>
+  </div>
+</div></div>
+</div>
+
+<div>
+<p class="frame-label">Post an opportunity</p>
+<div class="device"><div class="notch"></div><div class="screen">
+  <div class="pad" style="padding-bottom:6px;"><div class="row gap8"><i class="fa-solid fa-arrow-left" style="color:var(--text-secondary);"></i><p class="h-title">New opportunity</p></div></div>
+  <div class="pad" style="padding-top:6px;flex:1;">
+    <p class="field-label">Title</p><div class="field"></div>
+    <p class="field-label">Category</p>
+    <div class="row gap6" style="margin-bottom:12px;"><span class="chip-solid">Engineering</span><span class="chip-outline">Design</span><span class="chip-outline">Marketing</span></div>
+    <p class="field-label">Duration</p><div class="field"></div>
+    <p class="field-label">Description</p><div class="field" style="height:64px;"></div>
+  </div>
+  <div class="pad" style="padding-top:0;"><div class="cta">Publish opportunity</div></div>
+</div></div>
+</div>
+
+<div>
+<p class="frame-label">Applicants</p>
+<div class="device"><div class="notch"></div><div class="screen">
+  <div class="pad" style="padding-bottom:4px;"><div class="row gap8"><i class="fa-solid fa-arrow-left" style="color:var(--text-secondary);"></i><p class="h-title">Social media assistant</p></div></div>
+  <div class="pad" style="padding-top:6px;padding-bottom:6px;"><div class="row gap6"><span class="chip-solid">New (5)</span><span class="chip-outline">Shortlisted</span><span class="chip-outline">Accepted</span></div></div>
+  <div class="pad" style="padding-top:4px;flex:1;">
+    <div class="list-row">
+      <div class="avatar">AK</div>
+      <div style="flex:1;"><p style="font-size:11px;font-weight:600;margin:0;">Amina Kagame</p><p style="font-size:9px;color:var(--text-secondary);margin:0;">Design · Marketing</p></div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);font-size:11px;"></i>
+    </div>
+    <div class="list-row">
+      <div class="avatar" style="background:#EAF3DE;color:#3B6D11;">MN</div>
+      <div style="flex:1;"><p style="font-size:11px;font-weight:600;margin:0;">Moses Ndayisenga</p><p style="font-size:9px;color:var(--text-secondary);margin:0;">Content · Social media</p></div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);font-size:11px;"></i>
+    </div>
+    <div class="list-row">
+      <div class="avatar" style="background:#FAEEDA;color:#854F0B;">JB</div>
+      <div style="flex:1;"><p style="font-size:11px;font-weight:600;margin:0;">Jabo Bizimana</p><p style="font-size:9px;color:var(--text-secondary);margin:0;">Community management</p></div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);font-size:11px;"></i>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<div>
+<p class="frame-label">Message applicant</p>
+<div class="device"><div class="notch"></div><div class="screen">
+  <div class="pad" style="padding-bottom:6px;"><div class="row gap8"><i class="fa-solid fa-arrow-left" style="color:var(--text-secondary);"></i><div class="avatar" style="width:22px;height:22px;"></div><p class="h-title">Amina Kagame</p></div></div>
+  <div class="pad" style="padding-top:6px;flex:1;display:flex;flex-direction:column;gap:8px;">
+    <div class="bubble bubble-in">Thanks for applying, when are you free for a quick call?</div>
+    <div class="bubble bubble-out">I'm free Thursday afternoon</div>
+    <div class="bubble bubble-in">Great, sending a call link</div>
+  </div>
+  <div class="pad" style="padding-top:0;"><div class="row gap8"><div class="field" style="flex:1;border-radius:16px;margin-bottom:0;"></div><i class="fa-solid fa-paper-plane" style="color:var(--text-accent);"></i></div></div>
+</div></div>
+</div>
+
+</div>
+
+<h2>Admin flow</h2>
+<div class="gallery">
+
+<div>
+<p class="frame-label">Verification queue</p>
+<div class="device"><div class="notch"></div><div class="screen">
+  <div class="pad" style="padding-bottom:8px;"><p class="h-title">Pending verifications</p><p class="sub">3 startups waiting for review</p></div>
+  <div class="pad" style="padding-top:0;flex:1;">
+    <div class="list-row">
+      <div class="icon-sq" style="background:var(--grad);"></div>
+      <div style="flex:1;"><p style="font-size:11px;font-weight:600;margin:0;">Kanzu studios</p><p style="font-size:9px;color:var(--text-secondary);margin:0;">Submitted 2 days ago</p></div>
+      <span class="badge" style="border:1px solid #AFA9EC;color:#3C3489;">Review</span>
+    </div>
+    <div class="list-row">
+      <div class="icon-sq" style="background:#EAF3DE;"></div>
+      <div style="flex:1;"><p style="font-size:11px;font-weight:600;margin:0;">Tembo freight</p><p style="font-size:9px;color:var(--text-secondary);margin:0;">Submitted 4 hours ago</p></div>
+      <span class="badge" style="border:1px solid #AFA9EC;color:#3C3489;">Review</span>
+    </div>
+    <div class="list-row">
+      <div class="icon-sq" style="background:#FAEEDA;"></div>
+      <div style="flex:1;"><p style="font-size:11px;font-weight:600;margin:0;">Amara labs</p><p style="font-size:9px;color:var(--text-secondary);margin:0;">Submitted 6 days ago</p></div>
+      <span class="badge" style="background:var(--bg-success);color:var(--text-success);">Approved</span>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<div>
+<p class="frame-label">Review startup</p>
+<div class="device"><div class="notch"></div><div class="screen">
+  <div class="pad" style="padding-bottom:6px;"><div class="row gap8"><i class="fa-solid fa-arrow-left" style="color:var(--text-secondary);"></i><div class="icon-sq" style="background:var(--grad);width:24px;height:24px;"></div><p class="h-title">Kanzu studios</p></div></div>
+  <div class="pad" style="padding-top:6px;flex:1;">
+    <p class="sub" style="margin:0 0 12px;">founder@alustudent.com</p>
+    <div class="list-row"><i class="fa-regular fa-file" style="color:var(--text-muted);width:14px;"></i><p style="font-size:11px;margin:0;">Incubator acceptance letter.pdf</p></div>
+    <div class="list-row"><i class="fa-regular fa-file" style="color:var(--text-muted);width:14px;"></i><p style="font-size:11px;margin:0;">Founder ALU ID card.jpg</p></div>
+  </div>
+  <div class="pad" style="padding-top:0;">
+    <div class="row gap8">
+      <div style="flex:1;height:38px;border-radius:11px;background:var(--fill-success);color:var(--on-success);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;">Approve</div>
+      <div style="flex:1;height:38px;border-radius:11px;background:var(--fill-danger);color:var(--on-danger);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;">Reject</div>
+    </div>
+  </div>
+</div></div>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Layered architecture with Firebase backend</title>
+<desc>Flutter client renders through presentation, state, and domain layers; the domain layer talks to four Firebase services, and Firestore streams flow back to the state layer for real-time UI updates.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#888780"/>
+</marker>
+</defs>
+<rect x="120" y="20" width="460" height="42" rx="4" fill="#F1EFE8" stroke="#5F5E5A"/>
+<text x="350" y="38" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#444441">Flutter client app</text>
+<text x="350" y="54" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5F5E5A">Student, startup and admin views</text>
+<rect x="120" y="90" width="460" height="42" rx="4" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="350" y="108" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#3C3489">Presentation layer</text>
+<text x="350" y="124" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#534AB7">Screens and widgets</text>
+<rect x="120" y="160" width="460" height="42" rx="4" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="350" y="178" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#3C3489">State layer</text>
+<text x="350" y="194" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#534AB7">Riverpod providers and notifiers</text>
+<rect x="120" y="230" width="460" height="42" rx="4" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="350" y="248" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#3C3489">Domain layer</text>
+<text x="350" y="264" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#534AB7">Repositories and models</text>
+<rect x="26" y="310" width="150" height="50" rx="4" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="101" y="330" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#085041">Firebase auth</text>
+<text x="101" y="346" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#0F6E56">Sign-in and sessions</text>
+<rect x="192" y="310" width="150" height="50" rx="4" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="267" y="330" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#085041">Cloud firestore</text>
+<text x="267" y="346" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#0F6E56">Live data and queries</text>
+<rect x="358" y="310" width="150" height="50" rx="4" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="433" y="330" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#085041">Cloud storage</text>
+<text x="433" y="346" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#0F6E56">Verification documents</text>
+<rect x="524" y="310" width="150" height="50" rx="4" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="599" y="330" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#085041">Cloud messaging</text>
+<text x="599" y="346" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#0F6E56">Push notifications</text>
+<line x1="350" y1="62" x2="350" y2="88" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="350" y1="132" x2="350" y2="158" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="350" y1="202" x2="350" y2="228" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="350" y1="272" x2="101" y2="308" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="350" y1="272" x2="267" y2="308" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="350" y1="272" x2="433" y2="308" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="350" y1="272" x2="599" y2="308" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M267,308 L650,308 L650,181 L582,181" fill="none" stroke="#888780" stroke-width="1.5" stroke-dasharray="4,4" marker-end="url(#arrow)"/>
+<text x="586" y="175" text-anchor="end" font-family="sans-serif" font-size="10" fill="#6B6A65">Live streams</text>
+<text x="350" y="400" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6B6A65">Purple = app layers · Teal = Firebase services · Dashed = real-time stream</text>
+</svg>

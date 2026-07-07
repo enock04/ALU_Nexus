@@ -1,0 +1,33 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // users/{uid} — Phase 3 scope only. A user may read and write their own
+    // profile document, but can never set/change their own `role` to
+    // anything other than the two self-service roles, and can never change
+    // an already-set role after account creation. `admin` accounts are
+    // provisioned manually (Firebase console/CLI), never via client writes.
+    // Broader access (e.g. admins reading other users) is added in Phase 4
+    // alongside the verification workflow that needs it.
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.role in ['student', 'startup_founder'];
+
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.role == resource.data.role;
+
+      allow delete: if false;
+    }
+
+    // Every other collection is built in later phases (Phase 4+). Deny by
+    // default until each one gets its own rule alongside its feature.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

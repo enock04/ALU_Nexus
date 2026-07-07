@@ -1,0 +1,6 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {"platforms":{"android":{"default":{"projectId":"alu-nexus-68a91","appId":"1:841885253847:android:f835031166825473483092","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"alu-nexus-68a91","configurations":{"android":"1:841885253847:android:f835031166825473483092"}}}}
+}
