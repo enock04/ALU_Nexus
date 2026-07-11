@@ -23,6 +23,8 @@ class AluNexusApp extends ConsumerWidget {
       title: 'ALU Nexus',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.system,
       routerConfig: router,
     );
   }

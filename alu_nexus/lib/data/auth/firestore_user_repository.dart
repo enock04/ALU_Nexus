@@ -23,6 +23,33 @@ class FirestoreUserRepository implements UserRepository {
   @override
   Stream<AppUser?> watchUser(String uid) => _users.doc(uid).snapshots().map(_fromSnapshot);
 
+  @override
+  Future<void> linkStartup(String uid, String startupId) => _users.doc(uid).update({'startupId': startupId});
+
+  @override
+  Future<void> setOpportunitySaved({required String uid, required String opportunityId, required bool saved}) {
+    return _users.doc(uid).update({
+      'savedOpportunityIds':
+          saved ? FieldValue.arrayUnion([opportunityId]) : FieldValue.arrayRemove([opportunityId]),
+    });
+  }
+
+  @override
+  Future<void> updateProfile({
+    required String uid,
+    required String name,
+    String? bio,
+    List<String>? skills,
+    List<String>? interests,
+  }) {
+    return _users.doc(uid).update({
+      'name': name,
+      'bio': bio,
+      'skills': ?skills,
+      'interests': ?interests,
+    });
+  }
+
   AppUser? _fromSnapshot(DocumentSnapshot<Map<String, dynamic>> snapshot) {
     final data = snapshot.data();
     if (data == null) return null;

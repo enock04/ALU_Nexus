@@ -3,13 +3,16 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // users/{uid} — Phase 3 scope only. A user may read and write their own
-    // profile document, but can never set/change their own `role` to
-    // anything other than the two self-service roles, and can never change
-    // an already-set role after account creation. `admin` accounts are
-    // provisioned manually (Firebase console/CLI), never via client writes.
-    // Broader access (e.g. admins reading other users) is added in Phase 4
-    // alongside the verification workflow that needs it.
+    function isAdmin() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // users/{uid} — a user may read and write their own profile document,
+    // but can never set/change their own `role` to anything other than the
+    // two self-service roles, and can never change an already-set role
+    // after account creation. `admin` accounts are provisioned manually
+    // (Firebase console/CLI), never via client writes.
     match /users/{userId} {
       allow read: if request.auth != null && request.auth.uid == userId;
 
@@ -24,7 +27,221 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // Every other collection is built in later phases (Phase 4+). Deny by
+    // startups/{id} — any signed-in user can read (students browse verified
+    // startups from Phase 6 onward; founders/admins need it now). A founder
+    // can only create a startup under their own uid, starting `pending`.
+    // Founders may edit their own startup's details and resubmit
+    // (rejected -> pending) after addressing feedback, but can never set
+    // their own status to `approved` or touch the `reviewedBy`/`reviewedAt`
+    // fields — only an admin can do either. This is what actually enforces
+    // "only ALU-recognized startups can post" once `opportunities` (Phase 5)
+    // gates writes on `verificationStatus == 'approved'`.
+    match /startups/{startupId} {
+      allow read: if request.auth != null;
+
+      // reviewedBy/reviewedAt are omitted entirely (not set to null) until a
+      // startup is first reviewed, and plain dot access on an absent map key
+      // throws in the rules engine rather than returning null — so every
+      // read of those two fields below goes through .get(field, null).
+      allow create: if request.auth != null
+        && request.resource.data.founderUid == request.auth.uid
+        && request.resource.data.verificationStatus == 'pending'
+        && request.resource.data.get('reviewedBy', null) == null
+        && request.resource.data.get('reviewedAt', null) == null;
+
+      allow update: if isAdmin() || (
+        request.auth != null
+        && resource.data.founderUid == request.auth.uid
+        && request.resource.data.founderUid == resource.data.founderUid
+        && request.resource.data.get('reviewedBy', null) == resource.data.get('reviewedBy', null)
+        && request.resource.data.get('reviewedAt', null) == resource.data.get('reviewedAt', null)
+        && (
+          request.resource.data.verificationStatus == resource.data.verificationStatus
+          || (resource.data.verificationStatus == 'rejected' && request.resource.data.verificationStatus == 'pending')
+        )
+      );
+
+      allow delete: if false;
+    }
+
+    // A startup's own doc must exist, be owned by the caller, and be
+    // approved for the caller to create/edit/delete its opportunities. This
+    // is the actual enforcement of "only ALU-recognized startups can post" —
+    // the admin-approval UI is only a workflow on top of this check.
+    function isApprovedFounderOf(startupId) {
+      let startup = get(/databases/$(database)/documents/startups/$(startupId)).data;
+      return request.auth != null
+        && startup.founderUid == request.auth.uid
+        && startup.verificationStatus == 'approved';
+    }
+
+    // opportunities/{id} — any signed-in user can read (students browse in
+    // Phase 6). `applicantCount` is denormalized; the founder can never
+    // touch it directly (their update clause pins it unchanged), and the
+    // *only* other way it moves is the exact +1, nothing-else-changed write
+    // that [submit]'s transaction makes when a student applies (see
+    // ApplicationRepository's doc comment on why this is a transaction).
+    match /opportunities/{opportunityId} {
+      allow read: if request.auth != null;
+
+      allow create: if isApprovedFounderOf(request.resource.data.startupId)
+        && request.resource.data.applicantCount == 0;
+
+      allow update: if (
+        isApprovedFounderOf(resource.data.startupId)
+        && request.resource.data.startupId == resource.data.startupId
+        && request.resource.data.startupName == resource.data.startupName
+        && request.resource.data.applicantCount == resource.data.applicantCount
+      ) || (
+        request.auth != null
+        && resource.data.status == 'open'
+        && request.resource.data.applicantCount == resource.data.applicantCount + 1
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['applicantCount', 'updatedAt'])
+      );
+
+      allow delete: if isApprovedFounderOf(resource.data.startupId);
+    }
+
+    // applications/{id} — a student applies for themselves (their own
+    // studentId, starting status 'applied', and only to an opportunity
+    // whose denormalized startupId/founderUid actually match that
+    // opportunity's/startup's real values — preventing a spoofed id from
+    // pointing an application at the wrong founder). Only the founder who
+    // owns the posting can read applicants or advance status; the student
+    // can read their own but never edit it themselves (no self-withdraw in
+    // this phase). This is what makes the tracker's live status updates
+    // trustworthy.
+    //
+    // Reads (including the founder's applicant-list *query*) compare
+    // founderUid as a plain field — never get()/exists() — because
+    // Firestore's list-query rule evaluation has a much stricter
+    // get()/exists() budget than single-document rules; a get()-based
+    // check here works for single-doc create/update but silently denies
+    // the whole list query. See Application's doc comment for the full story.
+    match /applications/{applicationId} {
+      // resource is null when the doc doesn't exist (e.g. checking "have I
+      // applied?" before applying) — allow that read through since there's
+      // no data to protect; the other two branches gate actual documents.
+      allow read: if request.auth != null && (
+        resource == null
+        || resource.data.studentId == request.auth.uid
+        || resource.data.founderUid == request.auth.uid
+      );
+
+      allow create: if request.auth != null
+        && request.resource.data.studentId == request.auth.uid
+        && request.resource.data.status == 'applied'
+        && request.resource.data.startupId ==
+          get(/databases/$(database)/documents/opportunities/$(request.resource.data.opportunityId)).data.startupId
+        && request.resource.data.founderUid ==
+          get(/databases/$(database)/documents/startups/$(request.resource.data.startupId)).data.founderUid;
+
+      allow update: if isApprovedFounderOf(resource.data.startupId)
+        && request.resource.data.studentId == resource.data.studentId
+        && request.resource.data.opportunityId == resource.data.opportunityId
+        && request.resource.data.startupId == resource.data.startupId
+        && request.resource.data.founderUid == resource.data.founderUid
+        && request.resource.data.appliedAt == resource.data.appliedAt;
+
+      allow delete: if false;
+    }
+
+    // notifications/{id} — written client-side by the founder when they
+    // change an application's status, or by either side of a conversation
+    // when they send a message (see ApplicationController/MessagingController),
+    // never directly self-reported. Restricted to exactly those two cases:
+    // for application_status, the caller must be the approved founder on the
+    // referenced application and the recipient must be that application's
+    // own student; for new_message, the caller and the recipient must both
+    // be participants on the referenced conversation, and the caller can't
+    // notify themselves. A user can only read their own notifications, and
+    // can only flip `read`, nothing else.
+    match /notifications/{notificationId} {
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+
+      allow create: if request.auth != null && (
+        (
+          request.resource.data.type == 'application_status'
+          && isApprovedFounderOf(
+            get(/databases/$(database)/documents/applications/$(request.resource.data.relatedId)).data.startupId)
+          && get(/databases/$(database)/documents/applications/$(request.resource.data.relatedId)).data.studentId ==
+            request.resource.data.userId
+        ) || (
+          request.resource.data.type == 'new_message'
+          && request.auth.uid != request.resource.data.userId
+          && get(/databases/$(database)/documents/conversations/$(request.resource.data.relatedId))
+            .data.participantIds.hasAll([request.auth.uid, request.resource.data.userId])
+        )
+      );
+
+      allow update: if request.auth != null
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+
+      allow delete: if false;
+    }
+
+    // conversations/{id} — the doc id is always the same as its
+    // applicationId (see Conversation's doc comment), so validating a
+    // create against the real application's studentId/founderUid is a
+    // single get() on a fixed path, not a list-query concern. Readable and
+    // writable only by the two participants; the inbox's `array-contains`
+    // query filters on exactly the field (`participantIds`) this rule
+    // inspects, which is Firestore's documented safe pattern for list
+    // rules — contrast with the `applications` match block's comment,
+    // where the unsafe version of this (a rule field disjoint from the
+    // query's own filter) silently denied the whole query.
+    match /conversations/{conversationId} {
+      // resource is null when the doc doesn't exist yet — getOrCreateConversation
+      // checks for that first, exactly like the applications match block's
+      // "have I applied?" read (see its comment).
+      allow read: if request.auth != null
+        && (resource == null || request.auth.uid in resource.data.participantIds);
+
+      allow create: if request.auth != null
+        && request.auth.uid in request.resource.data.participantIds
+        && request.resource.data.participantIds.size() == 2
+        && request.resource.data.applicationId == conversationId
+        && request.resource.data.studentId ==
+          get(/databases/$(database)/documents/applications/$(conversationId)).data.studentId
+        && request.resource.data.founderUid ==
+          get(/databases/$(database)/documents/applications/$(conversationId)).data.founderUid;
+
+      allow update: if request.auth != null
+        && request.auth.uid in resource.data.participantIds
+        && request.resource.data.participantIds == resource.data.participantIds
+        && request.resource.data.studentId == resource.data.studentId
+        && request.resource.data.founderUid == resource.data.founderUid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMessage', 'lastMessageAt']);
+
+      allow delete: if false;
+
+      // messages/{id} — gated by a get() on the fixed parent conversation
+      // doc rather than a per-document field the query doesn't filter on —
+      // the same safe get()-on-parent pattern Firebase's own docs use for
+      // subcollection chat messages.
+      match /messages/{messageId} {
+        allow read: if request.auth != null
+          && request.auth.uid in
+            get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantIds;
+
+        allow create: if request.auth != null
+          && request.auth.uid in
+            get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantIds
+          && request.resource.data.senderId == request.auth.uid
+          && request.resource.data.readBy == [request.auth.uid];
+
+        allow update: if request.auth != null
+          && request.auth.uid in
+            get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantIds
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readBy'])
+          && request.resource.data.readBy.hasAll(resource.data.readBy);
+
+        allow delete: if false;
+      }
+    }
+
+    // Every other collection is built in later phases (Phase 9+). Deny by
     // default until each one gets its own rule alongside its feature.
     match /{document=**} {
       allow read, write: if false;

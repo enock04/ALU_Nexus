@@ -22,6 +22,18 @@ final currentUserProfileProvider = StreamProvider<AppUser?>((ref) {
   return ref.watch(userRepositoryProvider).watchUser(uid);
 });
 
+/// Just the signed-in user's role, derived from [currentUserProfileProvider].
+///
+/// `AsyncValue` has value equality, so Riverpod only notifies this
+/// provider's listeners when the *role* actually changes — not on every
+/// profile-doc write. The router watches this instead of the full profile
+/// so that unrelated field changes (e.g. `savedOpportunityIds` from
+/// bookmarking) don't recreate the whole `GoRouter` and wipe screens' local
+/// state (search text, filters, scroll position, ...).
+final currentUserRoleProvider = Provider<AsyncValue<UserRole?>>((ref) {
+  return ref.watch(currentUserProfileProvider).whenData((user) => user?.role);
+});
+
 final authControllerProvider = AsyncNotifierProvider<AuthController, void>(AuthController.new);
 
 class AuthController extends AsyncNotifier<void> {

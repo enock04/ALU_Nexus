@@ -2,42 +2,49 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-/// App-wide [ThemeData]. Only a light theme for now — dark mode is a
-/// candidate for a later polish pass (Phase 9), not a Phase 2 requirement.
+/// App-wide [ThemeData] for both brightnesses. Built from [AppColorsExt]
+/// (light/dark) so custom widgets that read `context.colors` automatically
+/// match whichever theme is active.
 class AppTheme {
   AppTheme._();
 
-  static ThemeData get light {
+  static ThemeData get light => _themeFor(Brightness.light, AppColorsExt.light);
+
+  static ThemeData get dark => _themeFor(Brightness.dark, AppColorsExt.dark);
+
+  static ThemeData _themeFor(Brightness brightness, AppColorsExt colors) {
     final colorScheme = ColorScheme.fromSeed(
       seedColor: AppColors.gradientStart,
+      brightness: brightness,
       primary: AppColors.gradientStart,
-      surface: AppColors.surface,
+      surface: colors.surface,
     );
 
     return ThemeData(
       useMaterial3: true,
+      brightness: brightness,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: AppColors.surface,
+      scaffoldBackgroundColor: colors.surface,
       fontFamily: 'Roboto',
-      appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.surface,
-        foregroundColor: AppColors.textPrimary,
+      appBarTheme: AppBarTheme(
+        backgroundColor: colors.surface,
+        foregroundColor: colors.textPrimary,
         elevation: 0,
         centerTitle: false,
       ),
-      textTheme: const TextTheme(
-        titleLarge: TextStyle(fontSize: 22, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
-        titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
-        bodyLarge: TextStyle(fontSize: 15, color: AppColors.textPrimary),
-        bodyMedium: TextStyle(fontSize: 13, color: AppColors.textSecondary),
-        bodySmall: TextStyle(fontSize: 11, color: AppColors.textMuted),
+      textTheme: TextTheme(
+        titleLarge: TextStyle(fontSize: 22, fontWeight: FontWeight.w600, color: colors.textPrimary),
+        titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: colors.textPrimary),
+        bodyLarge: TextStyle(fontSize: 15, color: colors.textPrimary),
+        bodyMedium: TextStyle(fontSize: 13, color: colors.textSecondary),
+        bodySmall: TextStyle(fontSize: 11, color: colors.textMuted),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surfaceMuted,
+        fillColor: colors.surfaceMuted,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: colors.border),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       ),
@@ -49,6 +56,7 @@ class AppTheme {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
         ),
       ),
+      extensions: [colors],
     );
   }
 }

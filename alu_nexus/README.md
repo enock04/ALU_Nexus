@@ -21,11 +21,17 @@ Flutter client for ALU Nexus. See the repository root `README.md` and
 
 ## Current state
 
-Phase 2 scaffold: project structure, theming, routing skeleton, and a
-placeholder splash screen. Firebase is a declared dependency but not yet
-initialized in `main.dart` — that's wired up in Phase 3 once step 3 above
-has been run locally (it needs your Google account / Firebase project
-access, which isn't available in a sandboxed build environment).
+Feature-complete: auth, startup verification, opportunity CRUD/discovery,
+applications/tracking/notifications, real-time messaging, a bottom-nav
+shell UI across all three roles (student/founder/admin), dark mode, and
+ALU brand theming. See `../docs/technical_report.html` (or the generated
+PDF at the repo root) for the full build log, architecture rationale, and
+feature walkthrough with screenshots.
+
+## Testing
+
+`flutter test` runs the automated suite (domain unit tests + widget tests,
+no Firebase emulator required). `flutter analyze` should report no issues.
 
 ## Structure
 
@@ -36,6 +42,3 @@ lib/
   domain/          models + repository interfaces, no Firebase imports
   data/            Firebase-backed repository implementations
 ```
-
-Each `features/<name>/README.md` describes that feature's scope and which
-build phase implements it.
