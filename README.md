@@ -1,5 +1,7 @@
 # ALU Nexus
 
+**Demo video:** https://youtu.be/eDqqJibo5Hc
+
 A mobile app connecting ALU students seeking internship experience with
 student-led startups and early-stage ventures inside the ALU ecosystem.
 Startups must be verified before they can post, students discover and apply

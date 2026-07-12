@@ -45,6 +45,7 @@ class FirebaseAuthRepository implements AuthRepository {
         'user-not-found' || 'wrong-password' || 'invalid-credential' => 'Incorrect email or password.',
         'user-disabled' => 'This account has been disabled.',
         'too-many-requests' => 'Too many attempts. Please wait and try again.',
+        'network-request-failed' => 'Network error — check your connection and try again.',
         _ => 'Something went wrong. Please try again.',
       };
 }
